@@ -1,0 +1,23 @@
+# Your homepage details. Edit the text after each colon.
+# Leave a field empty ("") to hide it from the site.
+
+name: Reid Metoyer
+
+tagline: >-
+  I study how people use AI for health and learning when there's no expert to ask.
+  I use interviews, surveys and experiments, and I build my own prototypes.
+
+education: MS in Computer Science, Purdue · BA, Columbia
+
+# The green pill under your name. Leave empty to hide it.
+status: Open to UX research internships, summer 2027
+
+# Contact links. Leave any of these empty to hide that link.
+email: ""
+linkedin: ""   # full link, e.g. https://www.linkedin.com/in/your-name
+cv: ""         # e.g. /assets/cv.pdf after you upload the PDF to the assets folder
+
+about: >-
+  I'm a master's student at Purdue, a research assistant at Notre Dame, and a
+  part-time AI engineer at a healthcare technology startup. I care about tools
+  that give people with fewer resources access to expertise.

@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+{% assign projects = site.projects | sort: "order" %}
+<main>
+
+<header class="intro">
+<div class="mono" aria-hidden="true">{{ p.name | slice: 0 }}</div>
+<h1>{{ p.name }}</h1>
+<p class="tagline">{{ p.tagline }}</p>
+{% if p.education and p.education != "" %}<p class="edu">{{ p.education }}</p>{% endif %}
+<div class="meta-row">
+{% if p.status and p.status != "" %}<span class="pill status"><span class="dot"></span>{{ p.status }}</span>{% endif %}
+<nav class="links">
+{% if p.email and p.email != "" %}<a href="mailto:{{ p.email }}">Email</a>{% endif %}
+{% if p.linkedin and p.linkedin != "" %}<a href="{{ p.linkedin }}">LinkedIn</a>{% endif %}
+{% if p.cv and p.cv != "" %}<a href="{{ p.cv | relative_url }}">CV (PDF)</a>{% endif %}
+</nav>
+</div>
+</header>
+
+<section class="projects">
+<h2 class="label">Projects</h2>
+{% for project in projects %}
+<a class="project" href="{{ project.url | relative_url }}">
+<span class="project-head">
+<span class="project-title">{{ project.title }}</span>
+<span class="pill">{{ project.tag }}</span>
+</span>
+<span class="project-summary">{{ project.summary }}</span>
+</a>
+{% endfor %}
+</section>
+
+{% if p.about and p.about != "" %}
+<section class="card">
+<h2 class="label">About</h2>
+<p>{{ p.about }}</p>
+</section>
+{% endif %}
+
+{% if p.email and p.email != "" %}<footer>{{ p.email }}</footer>{% endif %}
+
+</main>

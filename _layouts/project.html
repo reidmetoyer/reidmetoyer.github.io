@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% assign projects = site.projects | sort: "order" %}
+{% assign next_index = -1 %}
+{% for item in projects %}
+  {% if item.url == page.url %}{% assign next_index = forloop.index0 | plus: 1 %}{% endif %}
+{% endfor %}
+{% assign next = nil %}
+{% if next_index > 0 and next_index < projects.size %}{% assign next = projects[next_index] %}{% endif %}
+<main class="case">
+
+<a class="back" href="{{ '/' | relative_url }}">← {{ site.data.profile.name }}</a>
+
+<header class="case-head">
+<span class="pill">{{ page.tag }}</span>
+<h1>{{ page.title }}</h1>
+{% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+</header>
+
+{% if page.role or page.team or page.methods or page.when %}
+<dl class="facts">
+{% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+{% if page.team %}<div><dt>Team</dt><dd>{{ page.team }}</dd></div>{% endif %}
+{% if page.methods %}<div><dt>Methods</dt><dd>{{ page.methods }}</dd></div>{% endif %}
+{% if page.when %}<div><dt>When</dt><dd>{{ page.when }}</dd></div>{% endif %}
+</dl>
+{% endif %}
+
+<article class="prose">
+{{ content }}
+</article>
+
+{% if page.next_steps %}
+<section class="card">
+<h2 class="label">Next</h2>
+<p>{{ page.next_steps }}</p>
+</section>
+{% endif %}
+
+<nav class="next-prev">
+<a href="{{ '/' | relative_url }}">← All projects</a>
+{% if next %}<a href="{{ next.url | relative_url }}">Next: {{ next.title }} →</a>{% endif %}
+</nav>
+
+</main>

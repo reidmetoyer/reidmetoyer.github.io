@@ -1,0 +1,14 @@
+title: Reid Metoyer
+description: Researcher studying how people use AI for health and learning when there's no expert to ask.
+url: https://reidmetoyer.github.io
+baseurl: ""
+markdown: kramdown
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+exclude:
+  - README.md
+  - EDITING.md
